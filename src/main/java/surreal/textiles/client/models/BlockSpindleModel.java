@@ -305,7 +305,7 @@ public class BlockSpindleModel implements IModel {
                 }
             } else {
                 final List<BlockSpindle.Type> spindles = ((IExtendedBlockState) state).getValue(BlockSpindle.SPINDLES);
-                final int iMax = Math.min(spindles.size(), boltModels.length);
+                final int iMax = spindles != null ? Math.min(spindles.size(), boltModels.length) : 0;
                 int i = 0;
                 for (; i < iMax; i++) {
                     quads.addAll(boltModels[i][spindles.get(i).ordinal()].getQuads(state, side, rand));
